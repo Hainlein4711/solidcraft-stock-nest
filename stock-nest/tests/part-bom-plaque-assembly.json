@@ -1,0 +1,16 @@
+{
+  "entry": "part-bom-plaque",
+  "design": "sample-assembly.sc",
+  "description": "Generate a Part Schedule plaque summarizing the 4 assembly bodies.",
+  "params": {
+    "title": "PART SCHEDULE",
+    "plaque_width_mm": 160,
+    "thickness_mm": 3.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 5
+    },
+    "tolerance": 0.5
+  }
+}

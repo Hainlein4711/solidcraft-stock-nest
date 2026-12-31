@@ -1,0 +1,8 @@
+{
+  "entry": "edit-last",
+  "description": "Refuse Edit Last Workflow Tool when no previous tool was run in the design.",
+  "params": {},
+  "expect": {
+    "error": "invalid_input"
+  }
+}

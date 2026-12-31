@@ -1,0 +1,21 @@
+{
+  "entry": "tolerance-gauge",
+  "description": "Build an 8 mm stepped clearance gauge block and matching reference pin.",
+  "params": {
+    "nominal_mm": 8.0,
+    "min_clearance_mm": 0.05,
+    "step_mm": 0.05,
+    "steps_count": 5,
+    "thickness_mm": 6.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 2,
+      "bodies": [
+        { "closed": true },
+        { "closed": true }
+      ]
+    },
+    "tolerance": 0.5
+  }
+}

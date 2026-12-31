@@ -1,0 +1,19 @@
+{
+  "entry": "bounding-stock",
+  "design": "sample-assembly.sc",
+  "description": "Generate raw bounding stock envelopes for two selected assembly panels.",
+  "params": {
+    "targets": [
+      { "type": "body", "name": "Panel A" },
+      { "type": "body", "name": "Panel B" }
+    ],
+    "allowance_mm": 3.0,
+    "offset_x_mm": 40.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 6
+    },
+    "tolerance": 0.5
+  }
+}

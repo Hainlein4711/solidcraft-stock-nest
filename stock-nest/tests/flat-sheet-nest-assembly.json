@@ -1,0 +1,17 @@
+{
+  "entry": "flat-sheet-nest",
+  "design": "sample-assembly.sc",
+  "description": "Nest 4 existing assembly bodies onto a 1200x600 mm stock sheet.",
+  "params": {
+    "sheet_length_mm": 1200,
+    "sheet_width_mm": 600,
+    "kerf_mm": 4.0,
+    "margin_mm": 10.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 9
+    },
+    "tolerance": 0.5
+  }
+}

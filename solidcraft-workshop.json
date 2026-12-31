@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "stock-nest",
+  "name": "Stock & Sheet Nest",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.70.0",
+  "summary": "Production workflow and sheet layout toolkit: flat sheet nesting, raw stock envelopes, part schedule plaques, and clearance fit gauges.",
+  "description": "README.md",
+  "category": "workflow",
+  "tags": [
+    "sheet",
+    "drawing",
+    "workflow",
+    "nesting",
+    "bom",
+    "stock",
+    "schedule",
+    "gauge",
+    "tolerance"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "stock-nest-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/flat-sheet-nest.png",
+      "role": "image"
+    },
+    {
+      "path": "images/bounding-stock.png",
+      "role": "image"
+    },
+    {
+      "path": "images/part-bom-plaque.png",
+      "role": "image"
+    },
+    {
+      "path": "images/tolerance-gauge.png",
+      "role": "image"
+    }
+  ]
+}

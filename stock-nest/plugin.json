@@ -1,0 +1,245 @@
+{
+  "id": "stock-nest",
+  "name": "Stock & Sheet Nest",
+  "version": "0.1.0",
+  "min_host_version": "0.70.0",
+  "description": "Production workflow and sheet layout toolkit: flat sheet nesting, raw stock envelopes, part schedule plaques, and clearance fit gauges.",
+  "capabilities": [
+    "commands@0.2",
+    "forms@0.1",
+    "storage@0.1"
+  ],
+  "runtime": {
+    "module": "stock-nest.wasm",
+    "data_format": 1,
+    "commands": [
+      "solid.box",
+      "solid.cylinder",
+      "sketch.create",
+      "sketch.text",
+      "sketch.finish",
+      "solid.extrude",
+      "inspect.measure",
+      "view.fit",
+      "plugin.preview"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Stock & Sheet",
+        "icon": "icons/flat-sheet-nest.svg",
+        "entries": [
+          "flat-sheet-nest",
+          "bounding-stock",
+          "part-bom-plaque",
+          "tolerance-gauge",
+          "edit-last"
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "name": "flat-sheet-nest",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Flat Sheet Nesting Layout",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/flat-sheet-nest.svg",
+          "properties": {
+            "sheet_length_mm": {
+              "type": "number",
+              "title": "Stock sheet length",
+              "unit": "mm",
+              "default": 1200.0,
+              "minimum": 200.0,
+              "maximum": 3000.0,
+              "x-solidcraft-section": "Sheet"
+            },
+            "sheet_width_mm": {
+              "type": "number",
+              "title": "Stock sheet width",
+              "unit": "mm",
+              "default": 600.0,
+              "minimum": 200.0,
+              "maximum": 2000.0,
+              "x-solidcraft-section": "Sheet"
+            },
+            "kerf_mm": {
+              "type": "number",
+              "title": "Part spacing / kerf",
+              "unit": "mm",
+              "default": 4.0,
+              "minimum": 0.0,
+              "maximum": 15.0,
+              "x-solidcraft-section": "Layout"
+            },
+            "margin_mm": {
+              "type": "number",
+              "title": "Sheet edge margin",
+              "unit": "mm",
+              "default": 10.0,
+              "minimum": 0.0,
+              "maximum": 50.0,
+              "x-solidcraft-section": "Layout"
+            },
+            "sheet_gap_mm": {
+              "type": "number",
+              "title": "Gap between sheets",
+              "unit": "mm",
+              "default": 60.0,
+              "minimum": 20.0,
+              "maximum": 200.0,
+              "x-solidcraft-section": "Layout"
+            }
+          }
+        }
+      },
+      {
+        "name": "bounding-stock",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Bounding Stock Envelopes",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/bounding-stock.svg",
+          "properties": {
+            "targets": {
+              "type": "array",
+              "title": "Target bodies",
+              "minItems": 1,
+              "items": { "type": "object" },
+              "x-solidcraft-selection": "body",
+              "x-solidcraft-section": "Target"
+            },
+            "allowance_mm": {
+              "type": "number",
+              "title": "Machining allowance per side",
+              "unit": "mm",
+              "default": 2.0,
+              "minimum": 0.0,
+              "maximum": 25.0,
+              "x-solidcraft-section": "Stock"
+            },
+            "offset_x_mm": {
+              "type": "number",
+              "title": "Placement offset X",
+              "unit": "mm",
+              "default": 40.0,
+              "minimum": 0.0,
+              "maximum": 500.0,
+              "x-solidcraft-section": "Stock"
+            }
+          },
+          "required": ["targets"]
+        }
+      },
+      {
+        "name": "part-bom-plaque",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Design BOM & Schedule Plaque",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/part-bom-plaque.svg",
+          "properties": {
+            "title": {
+              "type": "string",
+              "title": "Schedule title",
+              "default": "PART SCHEDULE",
+              "maxLength": 32,
+              "x-solidcraft-section": "Plaque"
+            },
+            "plaque_width_mm": {
+              "type": "number",
+              "title": "Plaque width",
+              "unit": "mm",
+              "default": 160.0,
+              "minimum": 80.0,
+              "maximum": 300.0,
+              "x-solidcraft-section": "Plaque"
+            },
+            "thickness_mm": {
+              "type": "number",
+              "title": "Plaque thickness",
+              "unit": "mm",
+              "default": 3.0,
+              "minimum": 2.0,
+              "maximum": 10.0,
+              "x-solidcraft-section": "Plaque"
+            }
+          }
+        }
+      },
+      {
+        "name": "tolerance-gauge",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Clearance & Fit Test Gauge",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/tolerance-gauge.svg",
+          "properties": {
+            "nominal_mm": {
+              "type": "number",
+              "title": "Nominal pin diameter",
+              "unit": "mm",
+              "default": 8.0,
+              "minimum": 4.0,
+              "maximum": 20.0,
+              "x-solidcraft-section": "Gauge"
+            },
+            "min_clearance_mm": {
+              "type": "number",
+              "title": "Starting clearance",
+              "unit": "mm",
+              "default": 0.05,
+              "minimum": 0.0,
+              "maximum": 0.4,
+              "x-solidcraft-section": "Gauge"
+            },
+            "step_mm": {
+              "type": "number",
+              "title": "Clearance step",
+              "unit": "mm",
+              "default": 0.05,
+              "minimum": 0.05,
+              "maximum": 0.2,
+              "x-solidcraft-section": "Gauge"
+            },
+            "steps_count": {
+              "type": "integer",
+              "title": "Test bore count",
+              "default": 5,
+              "minimum": 3,
+              "maximum": 8,
+              "x-solidcraft-section": "Gauge"
+            },
+            "thickness_mm": {
+              "type": "number",
+              "title": "Block thickness",
+              "unit": "mm",
+              "default": 6.0,
+              "minimum": 3.0,
+              "maximum": 12.0,
+              "x-solidcraft-section": "Gauge"
+            }
+          }
+        }
+      },
+      {
+        "name": "edit-last",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Last Workflow Tool",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {}
+        }
+      }
+    ]
+  }
+}
