@@ -18,6 +18,13 @@ Production workflow and sheet layout toolkit for SolidCraft: flat sheet nesting,
 
 - SolidCraft 0.70.0 or newer
 
+
+## Works well with
+
+- [Laser SVG & Cutlist Exporter](https://workshop.solidcraft.io/plugin/hainlein/laser-svg-export)
+- [Sheet Metal & Laser Tools](https://workshop.solidcraft.io/plugin/hainlein/sheetmetal-tools)
+- [Print Plate Layout](https://workshop.solidcraft.io/plugin/hainlein/plate-layout)
+
 ## License
 
 Dual-licensed under MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`).

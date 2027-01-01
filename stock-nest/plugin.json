@@ -1,7 +1,7 @@
 {
   "id": "stock-nest",
   "name": "Stock & Sheet Nest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.70.0",
   "description": "Production workflow and sheet layout toolkit: flat sheet nesting, raw stock envelopes, part schedule plaques, and clearance fit gauges.",
   "capabilities": [
@@ -9,6 +9,9 @@
     "forms@0.1",
     "storage@0.1"
   ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-stock-nest"
+  },
   "runtime": {
     "module": "stock-nest.wasm",
     "data_format": 1,
@@ -54,7 +57,8 @@
               "default": 1200.0,
               "minimum": 200.0,
               "maximum": 3000.0,
-              "x-solidcraft-section": "Sheet"
+              "x-solidcraft-section": "Sheet",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-stock-nest#readme"
             },
             "sheet_width_mm": {
               "type": "number",
@@ -92,7 +96,8 @@
               "maximum": 200.0,
               "x-solidcraft-section": "Layout"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Flat Sheet Nesting Layout"
         }
       },
       {
@@ -109,9 +114,12 @@
               "type": "array",
               "title": "Target bodies",
               "minItems": 1,
-              "items": { "type": "object" },
+              "items": {
+                "type": "object"
+              },
               "x-solidcraft-selection": "body",
-              "x-solidcraft-section": "Target"
+              "x-solidcraft-section": "Target",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-stock-nest#readme"
             },
             "allowance_mm": {
               "type": "number",
@@ -132,7 +140,10 @@
               "x-solidcraft-section": "Stock"
             }
           },
-          "required": ["targets"]
+          "required": [
+            "targets"
+          ],
+          "x-solidcraft-submit-label": "Create Bounding Stock Envelopes"
         }
       },
       {
@@ -150,7 +161,8 @@
               "title": "Schedule title",
               "default": "PART SCHEDULE",
               "maxLength": 32,
-              "x-solidcraft-section": "Plaque"
+              "x-solidcraft-section": "Plaque",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-stock-nest#readme"
             },
             "plaque_width_mm": {
               "type": "number",
@@ -170,7 +182,8 @@
               "maximum": 10.0,
               "x-solidcraft-section": "Plaque"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Design BOM & Schedule Plaque"
         }
       },
       {
@@ -190,7 +203,8 @@
               "default": 8.0,
               "minimum": 4.0,
               "maximum": 20.0,
-              "x-solidcraft-section": "Gauge"
+              "x-solidcraft-section": "Gauge",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-stock-nest#readme"
             },
             "min_clearance_mm": {
               "type": "number",
@@ -227,7 +241,8 @@
               "maximum": 12.0,
               "x-solidcraft-section": "Gauge"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create Clearance & Fit Test Gauge"
         }
       },
       {
@@ -237,7 +252,8 @@
           "type": "object",
           "title": "Edit Last Workflow Tool",
           "x-solidcraft-icon": "icons/edit-last.svg",
-          "properties": {}
+          "properties": {},
+          "x-solidcraft-submit-label": "Edit Last Workflow Tool"
         }
       }
     ]

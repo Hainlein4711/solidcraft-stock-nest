@@ -3,7 +3,7 @@
   "id": "stock-nest",
   "name": "Stock & Sheet Nest",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.70.0",
   "summary": "Production workflow and sheet layout toolkit: flat sheet nesting, raw stock envelopes, part schedule plaques, and clearance fit gauges.",
@@ -23,7 +23,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "stock-nest-0.1.0.zip",
+      "asset": "stock-nest-0.1.1.zip",
       "role": "package"
     },
     {
